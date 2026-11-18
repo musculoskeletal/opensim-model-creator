@@ -10,8 +10,7 @@ name = "opensim-model-creator"
 description = "Python code for OpenSim model creation using an articulated statistical shape model."
 authors = [{name = "Josh Plummer", email = "jplu752@aucklanduni.ac.nz" },
            {name = "Timothy Salemink", email = "tim.nicolas@outlook.com" }]
-version = "0.10.2"
-dynamic = ["dependencies"]
+dynamic = ["version", "dependencies"]
 readme = "README.md"
 
 [tool.setuptools]
@@ -21,6 +20,7 @@ include-package-data = true
 opensim_model_creator = ["High_Level_Inputs/**/*"]
 
 [tool.setuptools.dynamic]
+version = {attr = "opensim_model_creator.__version__"}
 dependencies = {file = ["requirements.txt"]}
 
 [project.urls]
