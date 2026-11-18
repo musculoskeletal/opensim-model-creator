@@ -7,6 +7,7 @@ import numpy as np
 from scipy.optimize import minimize
 from scipy.spatial.transform import Rotation as R
 
+from opensim_model_creator import __version__
 from opensim_model_creator.Functions.file_utils import search_files_by_keywords
 # Import required functions
 from opensim_model_creator.Functions.general_utils import rotate_coordinate_x, vector_between_points, \
@@ -471,7 +472,7 @@ def initialize_model_and_extract_landmarks(asm_directory, model_directory):
     empty_model.set_force_units('N')
 
     # placeholders for publications and credits
-    empty_model.set_credits('Carman et. al., 2025')
+    empty_model.set_credits(f'Carman et. al., 2025; opensim-model-creator v{__version__}')
     empty_model.set_publications('Carman et. al., 2025')
 
     return empty_model, state, left_landmarks, right_landmarks, x_opt_left, x_opt_right
